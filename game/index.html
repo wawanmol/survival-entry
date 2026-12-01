@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duskfall Vale — a tiny survival game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #10131a; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; }
+  #wrap { position: relative; width: 960px; height: 640px; box-shadow: 0 12px 60px rgba(0,0,0,.6); }
+  canvas { display: block; width: 960px; height: 640px; background: #2e4a2a; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="960" height="640"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
