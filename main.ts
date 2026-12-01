@@ -51,6 +51,34 @@ try {
   process.exitCode = 1;
 }
 
+// Duskfall Vale's own manifest line. The dossier says what the judge needs;
+// this says, in the run's own log, what was actually handed in: every file
+// the game ships, counted and weighed as it sits in the output tree, so a
+// run that copied a stale or partial game/ folder is visible at a glance
+// instead of hiding behind a dossier built from whatever was lying there.
+function manifestOf(dir: string): { files: number; bytes: number } {
+  let files = 0;
+  let bytes = 0;
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    const st = lstatSync(path);
+    if (st.isDirectory()) {
+      const sub = manifestOf(path);
+      files += sub.files;
+      bytes += sub.bytes;
+    } else {
+      files += 1;
+      bytes += st.size;
+    }
+  }
+  return { files, bytes };
+}
+
+if (process.exitCode !== 1) {
+  const m = manifestOf(join(out, 'game'));
+  console.log(`Duskfall Vale handed in: ${m.files} game files, ${m.bytes} bytes, dossier written to ${join(out, 'dossier.json')}`);
+}
+
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
 /**
